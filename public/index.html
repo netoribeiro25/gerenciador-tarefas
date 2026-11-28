@@ -21,7 +21,25 @@
 
       tarefas.forEach(tarefa => {
         const item = document.createElement('li');
-        item.textContent = tarefa.titulo;
+
+        const caixa = document.createElement('input');
+        caixa.type = 'checkbox';
+        caixa.checked = tarefa.feita;
+        caixa.onchange = () => marcarTarefa(tarefa.id, caixa.checked);
+
+        const texto = document.createElement('span');
+        texto.textContent = ' ' + tarefa.titulo + ' ';
+        if (tarefa.feita) {
+          texto.style.textDecoration = 'line-through';
+        }
+
+        const botao = document.createElement('button');
+        botao.textContent = 'Apagar';
+        botao.onclick = () => apagarTarefa(tarefa.id);
+
+        item.appendChild(caixa);
+        item.appendChild(texto);
+        item.appendChild(botao);
         lista.appendChild(item);
       });
     }
@@ -40,7 +58,21 @@
       carregarTarefas();
     }
 
+    async function marcarTarefa(id, feita) {
+      await fetch('/tarefas/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ feita: feita })
+      });
+      carregarTarefas();
+    }
+
+    async function apagarTarefa(id) {
+      await fetch('/tarefas/' + id, { method: 'DELETE' });
+      carregarTarefas();
+    }
+
     carregarTarefas();
   </script>
 </body>
-</html>  
+</html>
