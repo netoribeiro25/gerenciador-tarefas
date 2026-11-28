@@ -28,4 +28,15 @@ Aplicação web para criar, listar, marcar como concluídas e apagar tarefas. O 
 | Método | Rota | O que faz |
 |--------|------|-----------|
 | GET | /tarefas | Lista todas as tarefas |
-| POST | /tarefas | Cria uma tarefa (envie `{
+| POST | /tarefas | Cria uma tarefa (envie `{ "titulo": "texto" }`) |
+| PUT | /tarefas/:id | Marca ou desmarca como feita (envie `{ "feita": true }`) |
+| DELETE | /tarefas/:id | Apaga a tarefa |
+
+## Observações
+
+As tarefas ficam guardadas na memória do servidor, então são apagadas quando ele reinicia.
+
+## Próximos passos
+
+- Salvar as tarefas em um banco de dados
+- Colocar o projeto online
